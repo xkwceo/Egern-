@@ -1,0 +1,63 @@
+name: JADE NETWORK MONITOR V3
+description: 翡翠绿四服务订阅流量监控·智能防限流版
+icon: server.rack
+
+# =====================================
+# 环境变量设置
+# =====================================
+
+env_schema:
+
+  SERVER_1_NAME:
+    name: 服务一名称
+    description: 填写第一个机场名称
+
+  SERVER_1_URL:
+    name: 服务一订阅链接
+    description: 填写第一个机场订阅 URL
+
+  SERVER_2_NAME:
+    name: 服务二名称
+    description: 填写第二个机场名称
+
+  SERVER_2_URL:
+    name: 服务二订阅链接
+    description: 填写第二个机场订阅 URL
+
+  SERVER_3_NAME:
+    name: 服务三名称
+    description: 填写第三个机场名称
+
+  SERVER_3_URL:
+    name: 服务三订阅链接
+    description: 填写第三个机场订阅 URL
+
+  SERVER_4_NAME:
+    name: 服务四名称
+    description: 填写第四个机场名称
+
+  SERVER_4_URL:
+    name: 服务四订阅链接
+    description: 填写第四个机场订阅 URL
+
+  SUBSCRIPTION_USER_AGENT:
+    name: 自定义 User-Agent
+    description: 可选，不填写则使用脚本默认列表
+
+# =====================================
+# JS 脚本
+# =====================================
+
+scriptings:
+  - generic:
+      name: jade-server-monitor
+      script_url: ./jade-server-monitor.js
+      timeout: 60
+
+# =====================================
+# 小组件
+# =====================================
+
+widgets:
+  - name: JADE NETWORK MONITOR
+    script_name: jade-server-monitor
