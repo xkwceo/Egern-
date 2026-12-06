@@ -51,7 +51,7 @@ env_schema:
 scriptings:
   - generic:
       name: jade-server-monitor
-      script_url: ./jade-server-monitor.js
+      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/jade-server-monitor.js
       timeout: 60
 
 # =====================================
