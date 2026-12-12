@@ -15,6 +15,7 @@ dns:
   listen: 0.0.0.0:1053
   ipv6: false
   enhanced-mode: fake-ip
+  respect-rules: true
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
     - '*.lan'
@@ -27,6 +28,9 @@ dns:
   nameserver:
     - https://dns.google/dns-query#🚀 策略选择
     - https://cloudflare-dns.com/dns-query#🚀 策略选择
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
   direct-nameserver:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
@@ -49,7 +53,8 @@ proxy-providers:
 proxies: []
 
 proxy-groups:
-  - {name: 🚀 策略选择, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png", type: select, proxies: [♻️ 自动选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, 🌐 全球直连]}
+  - {name: 🚀 策略选择, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png", type: select, proxies: [♻️ 自动选择, ✋ 手动选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, 🌐 全球直连]}
+  - {name: ✋ 手动选择, type: select, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Available.png", use: [订阅], exclude-filter: "(?i)剩余|到期|官网|流量|套餐|重置|expire|traffic"}
   - {name: ♻️ 自动选择, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png", type: url-test, use: [订阅], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, exclude-filter: "(?i)剩余|到期|官网|流量|套餐|重置|expire|traffic"}
   - {name: 🇭🇰 香港, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png", type: url-test, use: [订阅], filter: "(?i)香港|HK|Hong ?Kong", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
   - {name: 🇹🇼 台湾, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png", type: url-test, use: [订阅], filter: "(?i)台湾|TW|Taiwan", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
