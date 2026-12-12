@@ -6,7 +6,7 @@ function main(config) {
     const o = Object.assign({}, g);
     if (o.__all__) {
       delete o.__all__;
-      o.proxies = o.filter ? names.filter(n => new RegExp(o.filter, 'i').test(n)) : names;
+      o.proxies = o.filter ? names.filter(n => new RegExp(o.filter.replace('(?i)',''), 'i').test(n)) : names;
       delete o.filter; delete o['exclude-filter'];
       if (!o.proxies.length) o.proxies = names;
     }
