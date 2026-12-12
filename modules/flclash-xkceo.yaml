@@ -1,0 +1,170 @@
+# FlClash / Mihomo 配置 - 与小火箭版同分组逻辑
+# 使用前把下面订阅链接换成你自己的
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+global-client-fingerprint: chrome
+
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.google/dns-query#🚀 策略选择
+    - https://cloudflare-dns.com/dns-query#🚀 策略选择
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    'geosite:cn,private':
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+
+proxy-providers:
+  订阅:
+    type: http
+    url: "https://example.com/你的订阅链接"
+    interval: 86400
+    path: ./providers/sub.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 600
+
+proxies: []
+
+proxy-groups:
+  - {name: 🚀 策略选择, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png", type: select, proxies: [♻️ 自动选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🇺🇸 美国, 🌐 全球直连]}
+  - {name: ♻️ 自动选择, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png", type: url-test, use: [订阅], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, exclude-filter: "(?i)剩余|到期|官网|流量|套餐|重置|expire|traffic"}
+  - {name: 🇭🇰 香港, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png", type: url-test, use: [订阅], filter: "(?i)香港|HK|Hong ?Kong", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🇹🇼 台湾, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png", type: url-test, use: [订阅], filter: "(?i)台湾|TW|Taiwan", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🇯🇵 日本, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png", type: url-test, use: [订阅], filter: "(?i)日本|JP|Japan|东京|大阪", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🇸🇬 新加坡, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png", type: url-test, use: [订阅], filter: "(?i)新加坡|SG|Singapore|狮城", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🇰🇷 韩国, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png", type: url-test, use: [订阅], filter: "(?i)韩国|KR|Korea|首尔", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🇺🇸 美国, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png", type: url-test, use: [订阅], filter: "(?i)美国|US|United ?States|洛杉矶|纽约|西雅图|硅谷", url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50}
+  - {name: 🤖️ 人工智能, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png", type: select, proxies: [🇺🇸 美国, 🇯🇵 日本, 🇸🇬 新加坡, 🇰🇷 韩国, 🚀 策略选择]}
+  - {name: 📹 YouTube, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png", type: select, proxies: [🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国, 🚀 策略选择]}
+  - {name: 🔍 Google, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国]}
+  - {name: 🐙 GitHub, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/GitHub.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 📲 Telegram, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇸🇬 新加坡, 🇺🇸 美国]}
+  - {name: 🐦 Twitter, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 📷 Instagram, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Instagram.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 💬 WhatsApp, icon: "https://cdn.simpleicons.org/whatsapp", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇸🇬 新加坡, 🇺🇸 美国]}
+  - {name: 🎵 TikTok, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png", type: select, proxies: [🚀 策略选择, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国]}
+  - {name: 🟣 Twitch, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitch.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇹🇼 台湾, 🇺🇸 美国]}
+  - {name: 🎬 Netflix, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇸🇬 新加坡, 🇺🇸 美国]}
+  - {name: 🏰 Disney+, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney+.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 🎞 HBO Max, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/HBO_Max.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇹🇼 台湾, 🇺🇸 美国]}
+  - {name: 📦 Prime Video, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Prime_Video.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 🍏 Apple TV+, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_TV_Plus.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇺🇸 美国]}
+  - {name: 🍿 国外媒体, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ForeignMedia.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇹🇼 台湾, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 📰 国外新闻, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_News.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇺🇸 美国]}
+  - {name: 🛍 国外购物, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Amazon.png", type: select, proxies: [🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本, 🇺🇸 美国]}
+  - {name: 🍎 苹果服务, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png", type: select, proxies: [🌐 全球直连, 🚀 策略选择]}
+  - {name: Ⓜ️ 微软服务, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png", type: select, proxies: [🌐 全球直连, 🚀 策略选择]}
+  - {name: 🎮 游戏平台, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png", type: select, proxies: [🌐 全球直连, 🚀 策略选择, 🇭🇰 香港, 🇯🇵 日本]}
+  - {name: 🛑 广告拦截, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png", type: select, proxies: [REJECT, 🌐 全球直连]}
+  - {name: 🌐 全球直连, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png", type: select, proxies: [DIRECT]}
+  - {name: 🐟 漏网之鱼, icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png", type: select, proxies: [🚀 策略选择, 🌐 全球直连]}
+
+rule-providers:
+  ads: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs", path: ./rules/ads.mrs, interval: 86400}
+  ai: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs", path: ./rules/ai.mrs, interval: 86400}
+  youtube: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs", path: ./rules/youtube.mrs, interval: 86400}
+  google: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs", path: ./rules/google.mrs, interval: 86400}
+  github: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs", path: ./rules/github.mrs, interval: 86400}
+  telegram: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs", path: ./rules/telegram.mrs, interval: 86400}
+  twitter: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs", path: ./rules/twitter.mrs, interval: 86400}
+  instagram: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs", path: ./rules/instagram.mrs, interval: 86400}
+  whatsapp: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/whatsapp.mrs", path: ./rules/whatsapp.mrs, interval: 86400}
+  tiktok: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs", path: ./rules/tiktok.mrs, interval: 86400}
+  twitch: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs", path: ./rules/twitch.mrs, interval: 86400}
+  netflix: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs", path: ./rules/netflix.mrs, interval: 86400}
+  disney: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs", path: ./rules/disney.mrs, interval: 86400}
+  hbo: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.mrs", path: ./rules/hbo.mrs, interval: 86400}
+  primevideo: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.mrs", path: ./rules/primevideo.mrs, interval: 86400}
+  appletv: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-tvplus.mrs", path: ./rules/appletv.mrs, interval: 86400}
+  apple: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs", path: ./rules/apple.mrs, interval: 86400}
+  microsoft: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs", path: ./rules/microsoft.mrs, interval: 86400}
+  games: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games.mrs", path: ./rules/games.mrs, interval: 86400}
+  cn: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs", path: ./rules/cn.mrs, interval: 86400}
+  private: {type: http, behavior: domain, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs", path: ./rules/private.mrs, interval: 86400}
+  geoip-cn: {type: http, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs", path: ./rules/geoip-cn.mrs, interval: 86400}
+  geoip-private: {type: http, behavior: ipcidr, format: mrs, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs", path: ./rules/geoip-private.mrs, interval: 86400}
+
+rules:
+  - RULE-SET,private,🌐 全球直连
+  - RULE-SET,geoip-private,🌐 全球直连,no-resolve
+  # 国内 AI 直连（排在国外 AI 规则集前面）
+  - DOMAIN-SUFFIX,deepseek.com,🌐 全球直连
+  - DOMAIN-SUFFIX,moonshot.cn,🌐 全球直连
+  - DOMAIN-SUFFIX,kimi.com,🌐 全球直连
+  - DOMAIN-SUFFIX,doubao.com,🌐 全球直连
+  - DOMAIN-SUFFIX,tongyi.aliyun.com,🌐 全球直连
+  - DOMAIN-SUFFIX,qianwen.com,🌐 全球直连
+  - DOMAIN-SUFFIX,zhipuai.cn,🌐 全球直连
+  - DOMAIN-SUFFIX,bigmodel.cn,🌐 全球直连
+  - DOMAIN-SUFFIX,yiyan.baidu.com,🌐 全球直连
+  - DOMAIN-SUFFIX,yuanbao.tencent.com,🌐 全球直连
+  - DOMAIN-SUFFIX,stepfun.com,🌐 全球直连
+  - DOMAIN-SUFFIX,minimaxi.com,🌐 全球直连
+  - DOMAIN-SUFFIX,hailuoai.com,🌐 全球直连
+  # Muse 并入人工智能组
+  - DOMAIN-SUFFIX,muse.ai,🤖️ 人工智能
+  - DOMAIN-SUFFIX,meta.ai,🤖️ 人工智能
+  - DOMAIN-SUFFIX,meta.com,🤖️ 人工智能
+  - RULE-SET,ads,🛑 广告拦截
+  - RULE-SET,ai,🤖️ 人工智能
+  - RULE-SET,youtube,📹 YouTube
+  - RULE-SET,google,🔍 Google
+  - RULE-SET,github,🐙 GitHub
+  - RULE-SET,telegram,📲 Telegram
+  - RULE-SET,twitter,🐦 Twitter
+  - RULE-SET,instagram,📷 Instagram
+  - RULE-SET,whatsapp,💬 WhatsApp
+  - RULE-SET,tiktok,🎵 TikTok
+  - RULE-SET,twitch,🟣 Twitch
+  - RULE-SET,netflix,🎬 Netflix
+  - RULE-SET,disney,🏰 Disney+
+  - RULE-SET,hbo,🎞 HBO Max
+  - RULE-SET,primevideo,📦 Prime Video
+  - RULE-SET,appletv,🍏 Apple TV+
+  - DOMAIN-SUFFIX,hulu.com,🍿 国外媒体
+  - DOMAIN-SUFFIX,peacocktv.com,🍿 国外媒体
+  - DOMAIN-SUFFIX,paramountplus.com,🍿 国外媒体
+  - DOMAIN-SUFFIX,crunchyroll.com,🍿 国外媒体
+  - DOMAIN-SUFFIX,bbc.com,📰 国外新闻
+  - DOMAIN-SUFFIX,cnn.com,📰 国外新闻
+  - DOMAIN-SUFFIX,nytimes.com,📰 国外新闻
+  - DOMAIN-SUFFIX,wsj.com,📰 国外新闻
+  - DOMAIN-SUFFIX,bloomberg.com,📰 国外新闻
+  - DOMAIN-SUFFIX,reuters.com,📰 国外新闻
+  - DOMAIN-SUFFIX,ebay.com,🛍 国外购物
+  - DOMAIN-SUFFIX,aliexpress.com,🛍 国外购物
+  - DOMAIN-SUFFIX,etsy.com,🛍 国外购物
+  - DOMAIN-SUFFIX,walmart.com,🛍 国外购物
+  - DOMAIN-SUFFIX,target.com,🛍 国外购物
+  - DOMAIN-SUFFIX,bestbuy.com,🛍 国外购物
+  - DOMAIN-SUFFIX,amazon.com,🛍 国外购物
+  - RULE-SET,apple,🍎 苹果服务
+  - RULE-SET,microsoft,Ⓜ️ 微软服务
+  - RULE-SET,games,🎮 游戏平台
+  - DOMAIN-SUFFIX,cn,🌐 全球直连
+  - RULE-SET,cn,🌐 全球直连
+  - RULE-SET,geoip-cn,🌐 全球直连
+  - MATCH,🐟 漏网之鱼
