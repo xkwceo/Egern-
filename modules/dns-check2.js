@@ -57,7 +57,7 @@ export default async function (ctx) {
     let testId = "";
     let hostnames = [];
     try {
-      const startData = JSON.parse(startRes.body || "{}");
+      const startData = typeof startRes.body === "object" && startRes.body ? startRes.body : JSON.parse(startRes.body || "{}");
       testId = startData.testId || "";
       hostnames = startData.hostnames || [];
       exitIp = (startData.client && startData.client.ip) || "";
@@ -65,7 +65,7 @@ export default async function (ctx) {
       exitCity = (startData.client && startData.client.city) || "";
       exitOrg = (startData.client && startData.client.org) || "";
     } catch (e) {
-      const body = startRes.body || "";
+      const body = String(startRes.body || "");
       const idMatch = body.match(/test id:\s*(\S+)/i);
       testId = idMatch ? idMatch[1] : "";
       hostnames = body.match(/[a-z0-9]+-[aq]\d+\.t\.dnsleak\.dev/g) || [];
@@ -77,7 +77,7 @@ export default async function (ctx) {
       const res = await get(ctx, "https://dnsleak.dev/api/result/" + testId);
       let parsed = false;
       try {
-        const data = JSON.parse(res.body || "{}");
+        const data = typeof res.body === "object" && res.body ? res.body : JSON.parse(res.body || "{}");
         for (const r of data.resolvers || []) {
           servers.push({
             ip: r.ip || r.address || "",
@@ -89,7 +89,7 @@ export default async function (ctx) {
         parsed = servers.length > 0;
       } catch (e) {}
       if (!parsed) {
-        const body = res.body || "";
+        const body = String(res.body || "");
         const conn = body.match(/Your connection\s*:\s*(\S+)/);
         if (conn && !exitIp) exitIp = conn[1];
         const loc = body.match(/\n\s+([^,\n]+),\s*([A-Za-z ]+)\s*\(([^)]+)\)/);
