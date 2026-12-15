@@ -3,7 +3,7 @@
  *
  * 检测当前策略组节点对各服务的解锁状态与识别地区：
  * AI 8 个走 AI 组，流媒体 8 个走流媒体组，共 16 个。
- * 样式：I 信号格风 + 6 薄荷拟态玻璃背景（竖着两排、满格=已解锁）。
+ * 样式：I 信号格风 + 6 薄荷底无拟态背景（竖着两排、满格=已解锁）。
  *
  * 环境变量（不填用默认值）：
  * STREAMING_POLICY  流媒体策略组名，默认 Streaming
@@ -28,7 +28,6 @@ async function get(ctx, url, policy, options) {
   const opts = options || {};
   return ctx.http.get(url, {
     timeout: TIMEOUT,
-    policy: policy || undefined,
     redirect: opts.redirect || "follow",
     credentials: "omit",
     headers: {
@@ -419,27 +418,17 @@ function checkBBC(ctx, policy) {
 // ---------- 出口信息（流媒体组）：国家 / 城市 / IP / ASN / 类型 ----------
 async function exitInfo(ctx, policy) {
   try {
-    const resp = await get(
-      ctx,
-      "http://ip-api.com/json/?fields=status,countryCode,city,query,as,isp,hosting,proxy,mobile",
-      policy
-    );
+    const resp = await get(ctx, "https://ipapi.co/json/", policy);
     const data = JSON.parse(await bodyText(resp));
-    if (data && data.status === "success") {
-      const asn = (String(data.as || "").match(/^AS\d+/) || [])[0] || "";
-      const type = data.hosting
-        ? "机房/云"
-        : data.mobile
-          ? "移动网络"
-          : "住宅/宽带";
+    if (data && data.ip) {
       return {
-        code: data.countryCode || "",
+        code: data.country_code || "",
         city: data.city || "",
-        ip: data.query || "",
-        asn,
-        isp: data.isp || "",
-        type,
-        proxy: !!data.proxy
+        ip: data.ip || "",
+        asn: data.asn || "",
+        isp: data.org || "",
+        type: "",
+        proxy: false
       };
     }
   } catch (_) {}
@@ -603,39 +592,27 @@ function maskIp(ip) {
 }
 
 function signalRow(item) {
-  const detail = (item.detail || "").replace("地区 ", "") || "—";
-  const v = VERDICT[item.status] || VERDICT.fail;
-  const conf = ICONS[item.name] || ["?", "#666666"];
-  let bars = "";
-  for (let i = 0; i < 4; i++) {
-    const h = 6 + i * 4;
-    const fill = i < v.bars ? v.color : "#00000024";
-    bars +=
-      "<rect x='" + (138 + i * 7) + "' y='" + (26 - h) + "' width='4.5' height='" + h +
-      "' rx='2' fill='" + fill + "'/>";
-  }
-  const svg =
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172 40'>" +
-    "<defs><filter id='s' x='-20%' y='-40%' width='140%' height='180%'>" +
-    "<feDropShadow dx='3' dy='3' stdDeviation='3' flood-color='#6EB496' flood-opacity='0.55'/>" +
-    "<feDropShadow dx='-3' dy='-3' stdDeviation='3' flood-color='#FFFFFF' flood-opacity='0.95'/>" +
-    "</filter></defs>" +
-    "<rect x='4' y='4' width='164' height='32' rx='13' fill='#E4F5EC' filter='url(#s)'/>" +
-    "<circle cx='21' cy='20' r='10.5' fill='" + conf[1] + "'/>" +
-    "<text x='21' y='24' font-family='-apple-system,Helvetica' font-size='" +
-    (conf[0].length > 1 ? 8 : 11) +
-    "' font-weight='800' fill='#FFFFFF' text-anchor='middle'>" + conf[0] + "</text>" +
-    "<text x='38' y='24' font-family='-apple-system,Helvetica' font-size='12' " +
-    "font-weight='700' fill='#134E3A'>" + item.name + "</text>" +
-    "<text x='132' y='24' font-family='-apple-system,Helvetica' font-size='10' " +
-    "font-weight='700' fill='" + v.color + "' text-anchor='end'>" + detail + "</text>" +
-    bars +
-    "</svg>";
+  const detail = (item.detail || "").replace("地区 ", "");
   return {
-    type: "image",
-    src: "data:image/svg+xml," + encodeURIComponent(svg),
+    type: "stack",
+    direction: "column",
+    gap: 7,
     flex: 1,
-    height: 40
+    children: [
+      {
+        type: "stack",
+        direction: "row",
+        alignItems: "center",
+        gap: 7,
+        children: [
+          icon(item.name, 21),
+          { ...text(item.name, 12, TEXT, "bold"), flex: 1 },
+          text(detail || "—", 11, (VERDICT[item.status] || VERDICT.fail).color, "bold"),
+          signal(item.status)
+        ]
+      },
+      { type: "stack", direction: "row", height: 1, backgroundColor: "#134E3A26", children: [] }
+    ]
   };
 }
 
