@@ -692,11 +692,17 @@ export default async function (ctx) {
       {
         type: "stack",
         direction: "column",
-        alignItems: "end",
-        gap: 3,
+        alignItems: "center",
+        gap: 1,
+        width: 64,
+        height: 64,
+        padding: [8, 0, 8, 0],
+        backgroundColor: "#0A9D6C",
+        borderRadius: 32,
         children: [
-          text(okCount + "/" + items.length + " 已解锁", 12, TEXT, "bold"),
-          text(hh + ":" + mm, 11, SUBTEXT, "medium")
+          text(okCount + "/" + items.length, 13, "#FFFFFF", "heavy"),
+          text("已解锁", 10, "#FFFFFF", "bold"),
+          text(hh + ":" + mm, 10, "#FFFFFF", "bold")
         ]
       }
     ]
