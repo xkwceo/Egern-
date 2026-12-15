@@ -37,7 +37,10 @@ function maskIp(ip) {
 }
 
 async function get(ctx, url, timeout) {
-  const res = await ctx.http.get(url, { timeout: timeout || 9000 });
+  const res = await ctx.http.get(url, {
+    timeout: timeout || 9000,
+    headers: { Accept: "application/json" }
+  });
   return res;
 }
 
