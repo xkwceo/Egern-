@@ -1,5 +1,5 @@
 name: 解锁检测
-description: Netflix / Disney+ / YouTube Premium / HBO Max / TikTok / ChatGPT 解锁状态与识别地区
+description: 流媒体与热门 AI 解锁状态与识别地区（Netflix / Disney+ / YouTube / HBO Max / TikTok / ChatGPT / Claude / Gemini / Grok）
 icon: lock.open
 
 # =====================================
@@ -14,7 +14,7 @@ env_schema:
 
   AI_POLICY:
     name: AI 策略组
-    description: ChatGPT 走的策略组名，默认 AiTk
+    description: ChatGPT、Claude、Gemini、Grok 走的策略组名，默认 AiTk
 
 # =====================================
 # JS 脚本
