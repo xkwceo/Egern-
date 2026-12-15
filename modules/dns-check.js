@@ -54,7 +54,9 @@ export default async function (ctx) {
   let conclusion = "";
   try {
     const startRes = await get(ctx, "https://dnsleak.dev/api/new");
-    const startData = JSON.parse(startRes.body || "{}");
+    let startData = {};
+    try { startData = JSON.parse(startRes.body || "{}"); }
+    catch (e) { conclusion = "接口返回非JSON " + (startRes.status || ""); }
     if (startData.testId && Array.isArray(startData.hostnames)) {
       exitIp = (startData.client && startData.client.ip) || "";
       exitCode = (startData.client && startData.client.countryCode) || "";
@@ -77,7 +79,7 @@ export default async function (ctx) {
       }
     }
   } catch (e) {
-    conclusion = "检测失败，稍后刷新";
+    conclusion = "检测失败 " + String(e && e.message || e).slice(0, 40);
   }
 
   let doh = "DoH 未测到";
