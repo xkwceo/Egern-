@@ -1,0 +1,35 @@
+name: 解锁检测
+description: Netflix / Disney+ / YouTube Premium / HBO Max / TikTok / ChatGPT 解锁状态与识别地区
+icon: lock.open
+
+# =====================================
+# 环境变量设置（不填用默认值）
+# =====================================
+
+env_schema:
+
+  STREAMING_POLICY:
+    name: 流媒体策略组
+    description: Netflix、Disney+、YouTube、HBO Max、TikTok 走的策略组名，默认 Streaming
+
+  AI_POLICY:
+    name: AI 策略组
+    description: ChatGPT 走的策略组名，默认 AiTk
+
+# =====================================
+# JS 脚本
+# =====================================
+
+scriptings:
+  - generic:
+      name: unlock-check
+      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/modules/unlock-check.js
+      timeout: 60
+
+# =====================================
+# 小组件
+# =====================================
+
+widgets:
+  - name: 解锁检测
+    script_name: unlock-check
