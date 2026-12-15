@@ -22,8 +22,8 @@ env_schema:
 
 scriptings:
   - generic:
-      name: unlock-check
-      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/modules/unlock-check.js?v=20261215b
+      name: unlock-check-v2
+      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/modules/unlock-check.js?v=20261215c
       timeout: 60
       update_interval: 300
 
@@ -33,4 +33,4 @@ scriptings:
 
 widgets:
   - name: 解锁检测
-    script_name: unlock-check
+    script_name: unlock-check-v2
