@@ -54,29 +54,80 @@ export default async function (ctx) {
   let conclusion = "";
   try {
     const startRes = await get(ctx, "https://dnsleak.dev/api/new");
-    let startData = {};
-    try { startData = JSON.parse(startRes.body || "{}"); }
-    catch (e) { conclusion = "接口返回非JSON " + (startRes.status || ""); }
-    if (startData.testId && Array.isArray(startData.hostnames)) {
+    let testId = "";
+    let hostnames = [];
+    try {
+      const startData = JSON.parse(startRes.body || "{}");
+      testId = startData.testId || "";
+      hostnames = startData.hostnames || [];
       exitIp = (startData.client && startData.client.ip) || "";
       exitCode = (startData.client && startData.client.countryCode) || "";
       exitCity = (startData.client && startData.client.city) || "";
       exitOrg = (startData.client && startData.client.org) || "";
+    } catch (e) {
+      const body = startRes.body || "";
+      const idMatch = body.match(/test id:\s*(\S+)/i);
+      testId = idMatch ? idMatch[1] : "";
+      hostnames = body.match(/[a-z0-9]+-[aq]\d+\.t\.dnsleak\.dev/g) || [];
+    }
+    if (testId && hostnames.length) {
       await Promise.all(
-        startData.hostnames.map((h) =>
-          get(ctx, "https://" + h + "/", 6000).catch(() => null)
-        )
+        hostnames.map((h) => get(ctx, "https://" + h + "/", 6000).catch(() => null))
       );
-      const res = await get(ctx, "https://dnsleak.dev/api/result/" + startData.testId);
-      const data = JSON.parse(res.body || "{}");
-      for (const r of data.resolvers || []) {
-        servers.push({
-          ip: r.ip || r.address || "",
-          country: r.countryCode || r.country_code || "",
-          asn: r.operator || r.org || "",
-          asnum: r.asn || r.asNumber || ""
-        });
+      const res = await get(ctx, "https://dnsleak.dev/api/result/" + testId);
+      let parsed = false;
+      try {
+        const data = JSON.parse(res.body || "{}");
+        for (const r of data.resolvers || []) {
+          servers.push({
+            ip: r.ip || r.address || "",
+            country: r.countryCode || r.country_code || "",
+            asn: r.operator || r.org || "",
+            asnum: r.asn || ""
+          });
+        }
+        parsed = servers.length > 0;
+      } catch (e) {}
+      if (!parsed) {
+        const body = res.body || "";
+        const conn = body.match(/Your connection\s*:\s*(\S+)/);
+        if (conn && !exitIp) exitIp = conn[1];
+        const loc = body.match(/\n\s+([^,\n]+),\s*([A-Za-z ]+)\s*\(([^)]+)\)/);
+        if (loc) {
+          if (!exitCity) exitCity = loc[1].trim();
+          if (!exitOrg) exitOrg = loc[3].trim();
+          const rev = Object.entries(COUNTRY).find(([, v]) => v === loc[2].trim());
+          if (!exitCode && rev) exitCode = rev[0];
+          if (!exitCode && /United States/i.test(loc[2])) exitCode = "US";
+          if (!exitCode && /Germany/i.test(loc[2])) exitCode = "DE";
+          if (!exitCode && /China/i.test(loc[2])) exitCode = "CN";
+        }
+        const blocks = body.split(/\n(?=  \S)/);
+        for (const block of blocks) {
+          const nameMatch = block.match(/^  (.+)\n\s+[^,\n]+,\s*([A-Za-z ]+?)(?:\s*·|\n)/);
+          const asMatch = block.match(/AS(\d+)\s+(.+)/);
+          const ips = block.match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g) || [];
+          if (nameMatch && ips.length) {
+            let code = "";
+            if (/United States/i.test(nameMatch[2])) code = "US";
+            else if (/Germany/i.test(nameMatch[2])) code = "DE";
+            else if (/China/i.test(nameMatch[2])) code = "CN";
+            else if (/Switzerland/i.test(nameMatch[2])) code = "CH";
+            else if (/Netherlands/i.test(nameMatch[2])) code = "NL";
+            else if (/Japan/i.test(nameMatch[2])) code = "JP";
+            else if (/Singapore/i.test(nameMatch[2])) code = "SG";
+            else if (/Hong Kong/i.test(nameMatch[2])) code = "HK";
+            servers.push({
+              ip: ips[0],
+              country: code,
+              asn: asMatch ? asMatch[2].trim() : nameMatch[1].trim(),
+              asnum: asMatch ? asMatch[1] : ""
+            });
+          }
+        }
       }
+    } else {
+      conclusion = "接口异常 " + (startRes.status || "");
     }
   } catch (e) {
     conclusion = "检测失败 " + String(e && e.message || e).slice(0, 40);
