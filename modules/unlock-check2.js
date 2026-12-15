@@ -82,7 +82,7 @@ async function checkNetflix(ctx, policy) {
     }
     return result("Netflix", "fail", "HTTP " + codes.join("/"));
   } catch (_) {
-    return result("Netflix", "fail", "网络超时");
+    return result("Netflix", "fail", "超时");
   }
 }
 
@@ -104,7 +104,7 @@ async function checkDisney(ctx, policy) {
     }
     return result("Disney+", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Disney+", "fail", "网络超时");
+    return result("Disney+", "fail", "超时");
   }
 }
 
@@ -123,10 +123,10 @@ async function checkYouTube(ctx, policy) {
       body.match(/"contentRegion"\s*:\s*"([A-Z]{2})"/) ||
       body.match(/"gl"\s*:\s*"([A-Z]{2})"/);
     if (m) return result("YouTube", "ok", "Premium · " + m[1]);
-    if (resp.status === 200) return result("YouTube", "partial", "地区待确认");
+    if (resp.status === 200) return result("YouTube", "partial", "待确认");
     return result("YouTube", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("YouTube", "fail", "网络超时");
+    return result("YouTube", "fail", "超时");
   }
 }
 
@@ -148,7 +148,7 @@ async function checkMax(ctx, policy) {
     }
     return result("HBO Max", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("HBO Max", "fail", "网络超时");
+    return result("HBO Max", "fail", "超时");
   }
 }
 
@@ -158,13 +158,13 @@ async function checkTikTok(ctx, policy) {
     const resp = await get(ctx, "https://www.tiktok.com/explore", policy);
     const body = await bodyText(resp);
     const m = body.match(/"region"\s*:\s*"([A-Z]{2})"/);
-    if (!m) return result("TikTok", "fail", "地区待确认");
+    if (!m) return result("TikTok", "fail", "待确认");
     if (m[1] === "CN" || m[1] === "HK") {
       return result("TikTok", "no", "识别为 " + m[1]);
     }
     return result("TikTok", "ok", "地区 " + m[1]);
   } catch (_) {
-    return result("TikTok", "fail", "网络超时");
+    return result("TikTok", "fail", "超时");
   }
 }
 
@@ -182,7 +182,7 @@ async function checkChatGPT(ctx, policy) {
       if (m) region = m[1];
     }
     if (api.status !== "fulfilled") {
-      return result("ChatGPT", "fail", "网络超时");
+      return result("ChatGPT", "fail", "超时");
     }
     const resp = api.value;
     if (resp.status === 401) {
@@ -193,12 +193,12 @@ async function checkChatGPT(ctx, policy) {
       if (/unsupported_country/i.test(body)) {
         return result("ChatGPT", "no", region ? "地区 " + region + " 不支持" : "地区不支持");
       }
-      return result("ChatGPT", "partial", "IP 疑似被风控");
+      return result("ChatGPT", "partial", "风控");
     }
-    if (resp.status === 429) return result("ChatGPT", "partial", "IP 疑似被风控");
+    if (resp.status === 429) return result("ChatGPT", "partial", "风控");
     return result("ChatGPT", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("ChatGPT", "fail", "网络超时");
+    return result("ChatGPT", "fail", "超时");
   }
 }
 
@@ -216,16 +216,16 @@ async function checkClaude(ctx, policy) {
       const m = t.match(/^loc=([A-Z]{2})/m);
       if (m) region = m[1];
     }
-    if (page.status !== "fulfilled") return result("Claude", "fail", "网络超时");
+    if (page.status !== "fulfilled") return result("Claude", "fail", "超时");
     const body = await bodyText(page.value);
     if (/not available in your (region|country)|unavailable in your region/i.test(body)) {
       return result("Claude", "no", region ? "地区 " + region + " 不支持" : "地区不支持");
     }
     if (page.value.status === 200) return result("Claude", "ok", region ? "地区 " + region : "可访问");
-    if (page.value.status === 403) return result("Claude", "partial", "IP 疑似被风控");
+    if (page.value.status === 403) return result("Claude", "partial", "风控");
     return result("Claude", "fail", "HTTP " + page.value.status);
   } catch (_) {
-    return result("Claude", "fail", "网络超时");
+    return result("Claude", "fail", "超时");
   }
 }
 
@@ -240,10 +240,10 @@ async function checkGemini(ctx, policy) {
       return result("Gemini", "no", "地区不支持");
     }
     if (resp.status === 200 && /gemini/i.test(body)) return result("Gemini", "ok", "可访问");
-    if (resp.status === 403) return result("Gemini", "partial", "IP 疑似被风控");
+    if (resp.status === 403) return result("Gemini", "partial", "风控");
     return result("Gemini", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Gemini", "fail", "网络超时");
+    return result("Gemini", "fail", "超时");
   }
 }
 
@@ -256,10 +256,10 @@ async function checkGrok(ctx, policy) {
       return result("Grok", "no", "地区不支持");
     }
     if (resp.status === 200) return result("Grok", "ok", "可访问");
-    if (resp.status === 403) return result("Grok", "partial", "IP 疑似被风控");
+    if (resp.status === 403) return result("Grok", "partial", "风控");
     return result("Grok", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Grok", "fail", "网络超时");
+    return result("Grok", "fail", "超时");
   }
 }
 
@@ -279,7 +279,7 @@ async function checkPrime(ctx, policy) {
     }
     return result("Prime Video", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Prime Video", "fail", "网络超时");
+    return result("Prime Video", "fail", "超时");
   }
 }
 
@@ -298,7 +298,7 @@ async function checkAppleTV(ctx, policy) {
     }
     return result("Apple TV+", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Apple TV+", "fail", "网络超时");
+    return result("Apple TV+", "fail", "超时");
   }
 }
 
@@ -319,7 +319,7 @@ async function checkSpotify(ctx, policy) {
     }
     return result("Spotify", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Spotify", "fail", "网络超时");
+    return result("Spotify", "fail", "超时");
   }
 }
 
@@ -332,10 +332,10 @@ async function checkCopilot(ctx, policy) {
       return result("Copilot", "no", "地区不支持");
     }
     if (resp.status === 200) return result("Copilot", "ok", "可访问");
-    if (resp.status === 403) return result("Copilot", "partial", "IP 疑似被风控");
+    if (resp.status === 403) return result("Copilot", "partial", "风控");
     return result("Copilot", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Copilot", "fail", "网络超时");
+    return result("Copilot", "fail", "超时");
   }
 }
 
@@ -348,10 +348,10 @@ async function checkPerplexity(ctx, policy) {
       return result("Perplexity", "no", "地区不支持");
     }
     if (resp.status === 200) return result("Perplexity", "ok", "可访问");
-    if (resp.status === 403) return result("Perplexity", "partial", "IP 疑似被风控");
+    if (resp.status === 403) return result("Perplexity", "partial", "风控");
     return result("Perplexity", "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result("Perplexity", "fail", "网络超时");
+    return result("Perplexity", "fail", "超时");
   }
 }
 
@@ -365,10 +365,10 @@ async function checkPage(ctx, policy, name, url, blockPattern) {
       return result(name, "no", "地区不支持");
     }
     if (resp.status === 200) return result(name, "ok", "可访问");
-    if (resp.status === 403) return result(name, "partial", "IP 疑似被风控");
+    if (resp.status === 403) return result(name, "partial", "风控");
     return result(name, "fail", "HTTP " + resp.status);
   } catch (_) {
-    return result(name, "fail", "网络超时");
+    return result(name, "fail", "超时");
   }
 }
 
@@ -497,6 +497,7 @@ function text(value, size, color, weight) {
     text: String(value),
     font: { size, weight: weight || "semibold" },
     textColor: color,
+    textAlign: "left",
     minScale: 0.7,
     maxLines: 1
   };
@@ -614,18 +615,18 @@ function signalRow(item) {
   return {
     type: "stack",
     direction: "column",
-    gap: 7,
-    flex: 1,
+    gap: 5,
     children: [
       {
         type: "stack",
         direction: "row",
         alignItems: "center",
-        gap: 7,
+        gap: 6,
+        height: 24,
         children: [
           icon(item.name, 21),
-          { ...text(displayName, 12, TEXT, "bold"), flex: 1 },
-          text(detail || "—", 11, (VERDICT[item.status] || VERDICT.fail).color, "bold"),
+          { ...text(displayName, 11, TEXT, "bold"), flex: 1 },
+          text(detail || "—", 10, (VERDICT[item.status] || VERDICT.fail).color, "bold"),
           signal(item.status)
         ]
       },
@@ -676,6 +677,7 @@ export default async function (ctx) {
       {
         type: "stack",
         direction: "column",
+        alignItems: "flex-start",
         gap: 3,
         flex: 1,
         children: [
@@ -691,6 +693,7 @@ export default async function (ctx) {
       {
         type: "stack",
         direction: "column",
+        alignItems: "flex-end",
         gap: 3,
         children: [
           text(okCount + "/" + items.length + " 已解锁 v2", 12, TEXT, "bold"),
@@ -708,7 +711,7 @@ export default async function (ctx) {
     const glassCard = (title, list) => ({
       type: "stack",
       direction: "column",
-      gap: 1,
+      gap: 4,
       flex: 1,
       padding: 12,
       backgroundColor: "#FFFFFF8C",
@@ -747,7 +750,7 @@ export default async function (ctx) {
       endPoint: { x: 1, y: 1 }
     },
     padding: 16,
-    gap: 7,
+    gap: 12,
     refreshAfter: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
     children
   };
