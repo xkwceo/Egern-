@@ -675,7 +675,7 @@ export default async function (ctx) {
         direction: "column",
         gap: 3,
         children: [
-          text(okCount + "/" + items.length + " 已解锁", 12, TEXT, "bold"),
+          text(okCount + "/" + items.length + " 已解锁 v2", 12, TEXT, "bold"),
           text(hh + ":" + mm, 11, SUBTEXT, "medium")
         ]
       }
