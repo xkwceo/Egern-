@@ -677,7 +677,7 @@ export default async function (ctx) {
       {
         type: "stack",
         direction: "column",
-        alignItems: "flex-start",
+        alignItems: "start",
         gap: 3,
         flex: 1,
         children: [
@@ -693,7 +693,7 @@ export default async function (ctx) {
       {
         type: "stack",
         direction: "column",
-        alignItems: "flex-end",
+        alignItems: "end",
         gap: 3,
         children: [
           text(okCount + "/" + items.length + " 已解锁 v2", 12, TEXT, "bold"),
@@ -711,6 +711,7 @@ export default async function (ctx) {
     const glassCard = (title, list) => ({
       type: "stack",
       direction: "column",
+      alignItems: "start",
       gap: 4,
       flex: 1,
       padding: 12,
