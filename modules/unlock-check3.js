@@ -117,12 +117,12 @@ async function checkYouTube(ctx, policy) {
     const body = await bodyText(resp);
     if (/Premium is not available in your country/i.test(body)) {
       const m = body.match(/"contentRegion"\s*:\s*"([A-Z]{2})"/);
-      return result("YouTube", "no", m ? "地区 " + m[1] + " 无 Premium" : "该地区无 Premium");
+      return result("YouTube", "no", m ? m[1] + " 无" : "无");
     }
     const m =
       body.match(/"contentRegion"\s*:\s*"([A-Z]{2})"/) ||
       body.match(/"gl"\s*:\s*"([A-Z]{2})"/);
-    if (m) return result("YouTube", "ok", " + m[1]);
+    if (m) return result("YouTube", "ok", m[1]);
     if (resp.status === 200) return result("YouTube", "partial", "待确认");
     return result("YouTube", "fail", "HTTP " + resp.status);
   } catch (_) {
