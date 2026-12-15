@@ -122,7 +122,7 @@ async function checkYouTube(ctx, policy) {
     const m =
       body.match(/"contentRegion"\s*:\s*"([A-Z]{2})"/) ||
       body.match(/"gl"\s*:\s*"([A-Z]{2})"/);
-    if (m) return result("YouTube", "ok", "Premium · " + m[1]);
+    if (m) return result("YouTube", "ok", " + m[1]);
     if (resp.status === 200) return result("YouTube", "partial", "待确认");
     return result("YouTube", "fail", "HTTP " + resp.status);
   } catch (_) {
@@ -615,22 +615,21 @@ function signalRow(item) {
   return {
     type: "stack",
     direction: "column",
-    gap: 5,
+    gap: 0,
     children: [
       {
         type: "stack",
         direction: "row",
         alignItems: "center",
         gap: 6,
-        height: 22,
+        height: 21,
         children: [
           icon(item.name, 19),
           { ...text(displayName, 11, TEXT, "bold"), flex: 1 },
           text(detail || "—", 10, (VERDICT[item.status] || VERDICT.fail).color, "bold"),
           signal(item.status)
         ]
-      },
-      { type: "stack", direction: "row", height: 1, backgroundColor: "#1E293B14", children: [] }
+      }
     ]
   };
 }
@@ -679,7 +678,6 @@ export default async function (ctx) {
         direction: "column",
         alignItems: "start",
         gap: 3,
-        flex: 1,
         children: [
           text(
             (flagEmoji(exit.code) ? flagEmoji(exit.code) + " " : "") +
@@ -690,6 +688,7 @@ export default async function (ctx) {
           text(maskIp(exit.ip), 21, TEXT, "heavy")
         ]
       },
+      { type: "spacer" },
       {
         type: "stack",
         direction: "column",
@@ -734,7 +733,8 @@ export default async function (ctx) {
         direction: "row",
         gap: 12,
         children: [glassCard("AI 检测", ai), glassCard("流媒体", streaming)]
-      }
+      },
+      { type: "spacer" }
     ];
   } else {
     children = [headerRow, ...items.map(signalRow)];
