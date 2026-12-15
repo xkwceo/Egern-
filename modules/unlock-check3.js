@@ -622,9 +622,9 @@ function signalRow(item) {
         direction: "row",
         alignItems: "center",
         gap: 6,
-        height: 24,
+        height: 22,
         children: [
-          icon(item.name, 21),
+          icon(item.name, 19),
           { ...text(displayName, 11, TEXT, "bold"), flex: 1 },
           text(detail || "—", 10, (VERDICT[item.status] || VERDICT.fail).color, "bold"),
           signal(item.status)
@@ -714,7 +714,7 @@ export default async function (ctx) {
       alignItems: "start",
       gap: 4,
       flex: 1,
-      padding: 12,
+      padding: 10,
       backgroundColor: "#FFFFFF8C",
       borderRadius: 18,
       borderWidth: 1,
@@ -750,8 +750,8 @@ export default async function (ctx) {
       startPoint: { x: 0, y: 0 },
       endPoint: { x: 1, y: 1 }
     },
-    padding: 16,
-    gap: 12,
+    padding: 14,
+    gap: 8,
     refreshAfter: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
     children
   };
