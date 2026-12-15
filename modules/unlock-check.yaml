@@ -23,8 +23,9 @@ env_schema:
 scriptings:
   - generic:
       name: unlock-check
-      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/modules/unlock-check.js
+      script_url: https://raw.githubusercontent.com/xkwceo/Egern-/main/modules/unlock-check.js?v=20261215b
       timeout: 60
+      update_interval: 300
 
 # =====================================
 # 小组件
