@@ -542,7 +542,7 @@ function signal(status) {
   let rects = "";
   for (let i = 0; i < 4; i++) {
     const h = 6 + i * 4;
-    const fill = i < v.bars ? v.color : "#00000024";
+    const fill = i < v.bars ? v.color : "#CBD5E1";
     rects += "<rect x='" + i * 7 + "' y='" + (18 - h) + "' width='4.5' height='" + h +
       "' rx='2' fill='" + fill + "'/>";
   }
@@ -695,7 +695,7 @@ export default async function (ctx) {
         alignItems: "end",
         gap: 3,
         children: [
-          text(okCount + "/" + items.length + " 已解锁 v4", 12, TEXT, "bold"),
+          text(okCount + "/" + items.length + " 已解锁", 12, TEXT, "bold"),
           text(hh + ":" + mm, 11, SUBTEXT, "medium")
         ]
       }
