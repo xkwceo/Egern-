@@ -1,5 +1,5 @@
 # 基于 iBL3ND 版优化：地区精简去重、应用策略组单列、国内直连一组（本地，未上传）
-ipv6: true
+ipv6: false
 allow_external_connections: true
 vif_only: true
 block_quic: true
