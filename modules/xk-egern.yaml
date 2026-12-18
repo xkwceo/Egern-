@@ -4,6 +4,8 @@ allow_external_connections: true
 vif_only: true
 block_quic: true
 hijack_dns:
+- '*:53'
+dns:
   upstreams:
     DIRECT-DNS:
     - 180.76.76.76
