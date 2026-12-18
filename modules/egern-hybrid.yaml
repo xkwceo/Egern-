@@ -47,17 +47,12 @@ policy_groups:
     name: 前置
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
     policies: [专线节点, 香港节点, 日本节点, 新加坡节点]
-- external:
-    name: 订阅组
-    type: select
-    hidden: true
-    urls: []  # 在 Egern 里添加订阅链接
-    update_interval: 86400
 - select:
     name: 手动选择
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
     flatten: true
-    policies: [订阅组]
+    filter: '^(?!.*(剩余|流量|套餐|到期)).*$'
+    policies: []
 - select:
     name: PROXY
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
@@ -200,127 +195,127 @@ policy_groups:
     filter: '专线|IEPL|IPLC'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 香港节点
     filter: '香港|HK|Hong Kong'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 台湾节点
     filter: '台湾|TW|Taiwan'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 日本节点
     filter: '日本|JP|Japan'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 韩国节点
     filter: '韩国|KR|Korea'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 新加坡节点
     filter: '新加坡|SG|Singapore'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 美国节点
     filter: '美国|US|United States'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 英国节点
     filter: '英国|UK|United Kingdom'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Kingdom.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 德国节点
     filter: '德国|DE|Germany'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Germany.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 加拿大节点
     filter: '加拿大|CA|Canada'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Canada.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 澳大利亚节点
     filter: '澳大利亚|AU|Australia'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Australia.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 马来西亚节点
     filter: '马来西亚|MY|Malaysia'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Malaysia.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 泰国节点
     filter: '泰国|TH|Thailand'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Thailand.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 越南节点
     filter: '越南|VN|Vietnam'
     icon: https://flagcdn.com/w80/vn.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 菲律宾节点
     filter: '菲律宾|PH|Philippines'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Philippines.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 印度节点
     filter: '印度|IN|India'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/India.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 法国节点
     filter: '法国|FR|France'
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/France.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 荷兰节点
     filter: '荷兰|NL|Netherlands'
     icon: https://flagcdn.com/w80/nl.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 瑞士节点
     filter: '瑞士|CH|Switzerland'
     icon: https://flagcdn.com/w80/ch.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 西班牙节点
     filter: '西班牙|ES|Spain'
     icon: https://flagcdn.com/w80/es.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 - smart:
     name: 意大利节点
     filter: '意大利|IT|Italy'
     icon: https://flagcdn.com/w80/it.png
     flatten: true
-    policies: [订阅组]
+    policies: [手动选择]
 
 rules:
 - rule_set: {match: https://yfamilys.com/rule/DouYin.list, policy: 抖音}
