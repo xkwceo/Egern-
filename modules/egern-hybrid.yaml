@@ -271,6 +271,9 @@ policy_groups:
     policies: []  # 订阅节点按地区筛选填入
 
 rules:
+- domain_suffix: {match: cloudflare-dns.com, policy: 前置}
+- domain_suffix: {match: dns.google, policy: 前置}
+- domain_suffix: {match: adguard-dns.com, policy: 前置}
 - rule_set: {match: https://yfamilys.com/rule/DouYin.list, policy: 抖音}
 - rule_set: {match: https://yfamilys.com/rule/TikTok.list, policy: TikTok}
 - rule_set: {match: https://yfamilys.com/rule/Twitter.list, policy: Twitter}
