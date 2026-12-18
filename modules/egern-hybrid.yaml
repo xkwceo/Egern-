@@ -54,6 +54,11 @@ policy_groups:
     urls: ['']  # 填你的订阅链接
     update_interval: 86400
 - select:
+    name: 手动选择
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+    flatten: true
+    policies: [订阅组]
+- select:
     name: PROXY
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
     policies:
