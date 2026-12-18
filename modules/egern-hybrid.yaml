@@ -40,6 +40,19 @@ dns:
 
 policy_groups:
 - select:
+    name: 链式落地
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+    policies: [Oxylabs-美国 ISP]
+    # 上一跳在 Egern 里选「前置」，勿选自身或 PROXY
+- select:
+    name: 前置
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+    policies: [专线节点, 香港节点, 日本节点, 新加坡节点]
+- select:
+    name: 订阅组
+    hidden: true
+    policies: []  # 订阅节点全部放这里
+- select:
     name: PROXY
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
     policies:
@@ -176,15 +189,6 @@ policy_groups:
     name: Streaming
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Streaming.png
     policies: [香港节点, 台湾节点, 日本节点, 新加坡节点, 美国节点, PROXY]
-- select:
-    name: 前置
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
-    policies: [专线节点, 香港节点, 日本节点, 新加坡节点]
-- select:
-    name: 链式落地
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
-    policies: [Oxylabs-美国 ISP]
-    # 上一跳在 Egern 里选「前置」，勿选自身或 PROXY
 - smart:
     name: 专线节点
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
