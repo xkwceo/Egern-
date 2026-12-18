@@ -3,6 +3,7 @@ ipv6: false
 allow_external_connections: true
 vif_only: true
 block_quic: true
+hijack_dns: true
 close_connections_on_policy_change: true
 geoip_db_url: https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-City.mmdb
 asn_db_url: https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-ASN.mmdb
@@ -35,8 +36,6 @@ dns:
   - domain_wildcard:
       match: '*'
       value: PROXY-DNS
-  proxy_nameservers:
-  - DIRECT-DNS
 
 policy_groups:
 - select:
