@@ -73,15 +73,15 @@ policy_groups:
 # AI 策略组（单独列）
 - select:
     name: OpenAI
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/OpenAI.png
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png
     policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Claude
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Claude.png
+    icon: https://cdn.simpleicons.org/claude
     policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Gemini
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Gemini.png
+    icon: https://cdn.simpleicons.org/googlegemini
     policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: 抖音
@@ -150,7 +150,7 @@ policy_groups:
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Reddit
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reddit.png
+    icon: https://cdn.simpleicons.org/reddit
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Twitch
@@ -162,7 +162,7 @@ policy_groups:
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Prime Video
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PrimeVideo.png
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Prime_Video.png
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: PayPal
@@ -170,7 +170,7 @@ policy_groups:
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: WhatsApp
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/WhatsApp.png
+    icon: https://cdn.simpleicons.org/whatsapp
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Streaming
@@ -239,7 +239,7 @@ policy_groups:
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 越南节点
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Vietnam.png
+    icon: https://flagcdn.com/w80/vn.png
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 菲律宾节点
@@ -255,19 +255,19 @@ policy_groups:
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 荷兰节点
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netherlands.png
+    icon: https://flagcdn.com/w80/nl.png
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 瑞士节点
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Switzerland.png
+    icon: https://flagcdn.com/w80/ch.png
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 西班牙节点
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spain.png
+    icon: https://flagcdn.com/w80/es.png
     policies: []  # 订阅节点按地区筛选填入
 - smart:
     name: 意大利节点
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Italy.png
+    icon: https://flagcdn.com/w80/it.png
     policies: []  # 订阅节点按地区筛选填入
 
 rules:
