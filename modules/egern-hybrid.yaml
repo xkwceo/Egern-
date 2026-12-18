@@ -36,7 +36,7 @@ dns:
       match: '*'
       value: PROXY-DNS
   proxy_nameservers:
-  - PROXY-DNS
+  - DIRECT-DNS
 
 policy_groups:
 - select:
