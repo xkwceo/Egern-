@@ -52,7 +52,7 @@ policy_groups:
     name: 订阅组
     type: select
     hidden: true
-    urls: ['']  # 填你的订阅链接
+    urls: []  # 在 Egern 里添加订阅链接
     update_interval: 86400
 - select:
     name: 手动选择
