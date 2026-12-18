@@ -18,12 +18,19 @@ dns:
     PROXY-DNS:
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
+    - https://dns.adguard-dns.com/dns-query
   forward:
   - proxy_rule_set:
       match: https://yfamilys.com/rule/AppleDirect.list
       value: DIRECT-DNS
   - proxy_rule_set:
       match: https://raw.githubusercontent.com/IBL3ND/rule/refs/heads/main/direct.yaml
+      value: DIRECT-DNS
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Rabbit-Spec/Surge/refs/heads/Master/Rules/China.list
+      value: DIRECT-DNS
+  - domain_suffix:
+      match: cn
       value: DIRECT-DNS
   - domain_wildcard:
       match: '*'
@@ -63,6 +70,19 @@ policy_groups:
     name: 国内直连
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png
     policies: [DIRECT, PROXY]
+# AI 策略组（单独列）
+- select:
+    name: OpenAI
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/OpenAI.png
+    policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: Claude
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Claude.png
+    policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: Gemini
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Gemini.png
+    policies: [链式落地, 美国节点, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: 抖音
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png
@@ -71,10 +91,6 @@ policy_groups:
     name: TikTok
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png
     policies: [Streaming, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
-- select:
-    name: AI
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png
-    policies: [AiTk, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Twitter
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
@@ -127,26 +143,39 @@ policy_groups:
     name: Apple
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
     policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+# 热门海外应用策略组
 - select:
-    name: OpenAI
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/OpenAI.png
-    policies: [AiTk, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+    name: Discord
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Discord.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
-    name: Claude
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Claude.png
-    policies: [AiTk, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+    name: Reddit
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reddit.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
-    name: Gemini
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Gemini.png
-    policies: [AiTk, PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+    name: Twitch
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitch.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: HBO Max
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/HBO.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: Prime Video
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PrimeVideo.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: PayPal
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
+- select:
+    name: WhatsApp
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/WhatsApp.png
+    policies: [PROXY, 国内直连, 专线节点, 香港节点, 台湾节点, 日本节点, 韩国节点, 新加坡节点, 美国节点, 英国节点, 德国节点, 加拿大节点]
 - select:
     name: Streaming
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Streaming.png
     policies: [香港节点, 台湾节点, 日本节点, 新加坡节点, 美国节点, PROXY]
-- select:
-    name: AiTk
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png
-    policies: [链式落地, 美国节点, PROXY]
 - select:
     name: 前置
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
@@ -244,7 +273,6 @@ policy_groups:
 rules:
 - rule_set: {match: https://yfamilys.com/rule/DouYin.list, policy: 抖音}
 - rule_set: {match: https://yfamilys.com/rule/TikTok.list, policy: TikTok}
-- rule_set: {match: https://raw.githubusercontent.com/IBL3ND/rule/refs/heads/main/Ai-Tk.yaml, policy: AI}
 - rule_set: {match: https://yfamilys.com/rule/Twitter.list, policy: Twitter}
 - rule_set: {match: https://yfamilys.com/rule/Telegram.list, policy: Telegram}
 - rule_set: {match: https://yfamilys.com/rule/YouTube.list, policy: YouTube}
@@ -261,6 +289,13 @@ rules:
 - rule_set: {match: https://yfamilys.com/rule/OpenAI.list, policy: OpenAI}
 - rule_set: {match: https://yfamilys.com/rule/Claude.list, policy: Claude}
 - rule_set: {match: https://yfamilys.com/rule/Gemini.list, policy: Gemini}
+- rule_set: {match: https://yfamilys.com/rule/Discord.list, policy: Discord}
+- rule_set: {match: https://yfamilys.com/rule/Reddit.list, policy: Reddit}
+- rule_set: {match: https://yfamilys.com/rule/Twitch.list, policy: Twitch}
+- rule_set: {match: https://yfamilys.com/rule/HBO.list, policy: HBO Max}
+- rule_set: {match: https://yfamilys.com/rule/PrimeVideo.list, policy: Prime Video}
+- rule_set: {match: https://yfamilys.com/rule/PayPal.list, policy: PayPal}
+- rule_set: {match: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Whatsapp.yaml, policy: WhatsApp}
 - rule_set: {match: https://yfamilys.com/rule/Cloudflare.list, policy: PROXY}
 - rule_set: {match: https://yfamilys.com/rule/ProxyMedia.list, policy: PROXY}
 - rule_set: {match: https://raw.githubusercontent.com/Rabbit-Spec/Surge/refs/heads/Master/Rules/China.list, policy: 国内直连}
