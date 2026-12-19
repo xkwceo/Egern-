@@ -1,0 +1,447 @@
+diff --git a/Cloudn/App/CloudnApp.swift b/Cloudn/App/CloudnApp.swift
+index 58d5624..e09f765 100644
+--- a/Cloudn/App/CloudnApp.swift
++++ b/Cloudn/App/CloudnApp.swift
+@@ -45,7 +45,7 @@ struct RootView: View {
+     var body: some View {
+         AppTabView { ResolveView() } me: { AccountsView() }
+         .acceptsLinkDrop()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .background(WindowSceneReader { ToastWindowPresenter.shared.install(in: $0, model: model) })
+         .background(WindowTint(color: model.settings.accentUIColor))
+         .sheet(isPresented: Binding(get: { !model.settings.acceptedNotice }, set: { _ in })) {
+@@ -137,9 +137,9 @@ struct NoticeSheet: View {
+             .padding(.top, 8)
+             .padding(.bottom, 16)
+             .readableWidth()
+-            .background(Color.paper)
++            .background(GlassBackground())
+         }
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .presentationDetents([.large])
+     }
+ }
+diff --git a/Cloudn/App/ScreenshotMode.swift b/Cloudn/App/ScreenshotMode.swift
+index cdf5b27..cf84ef9 100644
+--- a/Cloudn/App/ScreenshotMode.swift
++++ b/Cloudn/App/ScreenshotMode.swift
+@@ -733,7 +733,7 @@ struct ScreenshotRootView: View {
+ 
+     var body: some View {
+         AppTabView { resolveTab } me: { meTab }
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .background(WindowSceneReader { ToastWindowPresenter.shared.install(in: $0, model: model) })
+         .background(WindowTint(color: model.settings.accentUIColor))
+         .onAppear(perform: setUp)
+diff --git a/Cloudn/Views/Accounts/AccountsView.swift b/Cloudn/Views/Accounts/AccountsView.swift
+index 5ef19e0..8122246 100644
+--- a/Cloudn/Views/Accounts/AccountsView.swift
++++ b/Cloudn/Views/Accounts/AccountsView.swift
+@@ -107,7 +107,7 @@ struct AccountsView: View {
+                 .padding(.bottom, 24)
+                 .readableWidth()
+             }
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .onChange(of: loggedKinds) { old, new in
+                 // 自定义过显示哪些：新登录的平台自动显示，免得登录完找不到
+                 let added = new.subtracting(old)
+diff --git a/Cloudn/Views/Accounts/OAuthLoginView.swift b/Cloudn/Views/Accounts/OAuthLoginView.swift
+index 6bed14f..bd8a824 100644
+--- a/Cloudn/Views/Accounts/OAuthLoginView.swift
++++ b/Cloudn/Views/Accounts/OAuthLoginView.swift
+@@ -48,7 +48,7 @@ struct OAuthLoginView: View {
+             }
+             .padding(24)
+             .frame(maxWidth: .infinity, maxHeight: .infinity)
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .toolbar {
+                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+             }
+diff --git a/Cloudn/Views/Accounts/PlatformLayoutView.swift b/Cloudn/Views/Accounts/PlatformLayoutView.swift
+index 6db4e3a..ce8442c 100644
+--- a/Cloudn/Views/Accounts/PlatformLayoutView.swift
++++ b/Cloudn/Views/Accounts/PlatformLayoutView.swift
+@@ -82,7 +82,7 @@ struct PlatformLayoutView: View {
+                 .pickerStyle(.segmented)
+                 .padding(.horizontal, 16)
+                 .padding(.vertical, 8)
+-                .background(Color.paper)
++                .background(GlassBackground())
+             }
+             .navigationTitle("排序与显示")
+             .navigationBarTitleDisplayMode(.inline)
+diff --git a/Cloudn/Views/Components/RemoteFilePreview.swift b/Cloudn/Views/Components/RemoteFilePreview.swift
+index 0b69387..31abacd 100644
+--- a/Cloudn/Views/Components/RemoteFilePreview.swift
++++ b/Cloudn/Views/Components/RemoteFilePreview.swift
+@@ -56,7 +56,7 @@ struct RemoteFilePreview: View {
+             }
+             .padding(32)
+             .frame(maxWidth: .infinity, maxHeight: .infinity)
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .task { await fetch() }
+         }
+     }
+diff --git a/Cloudn/Views/Components/TextPreview.swift b/Cloudn/Views/Components/TextPreview.swift
+index 7e4025e..6faadff 100644
+--- a/Cloudn/Views/Components/TextPreview.swift
++++ b/Cloudn/Views/Components/TextPreview.swift
+@@ -52,7 +52,7 @@ struct TextPreviewView: View {
+                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                 }
+             }
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .navigationTitle(item.title)
+             .navigationBarTitleDisplayMode(.inline)
+             .toolbar {
+diff --git a/Cloudn/Views/Components/Theme.swift b/Cloudn/Views/Components/Theme.swift
+index e82a782..308123f 100644
+--- a/Cloudn/Views/Components/Theme.swift
++++ b/Cloudn/Views/Components/Theme.swift
+@@ -10,6 +10,13 @@ private func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
+     Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+ }
+ 
++/// 带透明度的动态颜色（玻璃层用）
++private func dynamicAlpha(_ light: UInt32, _ lightAlpha: CGFloat, _ dark: UInt32, _ darkAlpha: CGFloat) -> Color {
++    Color(UIColor {
++        $0.userInterfaceStyle == .dark ? UIColor(hex: dark, alpha: darkAlpha) : UIColor(hex: light, alpha: lightAlpha)
++    })
++}
++
+ extension UIColor {
+     convenience init(hex: UInt32, alpha: CGFloat = 1) {
+         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+@@ -22,23 +29,23 @@ extension UIColor {
+ 
+ extension Color {
+     /// 页面底色
+-    static let paper = dynamic(0xF7F5EF, 0x161513)
++    static let paper = dynamic(0xEAF0FA, 0x0B1020)
+     /// 卡片
+-    static let surface = dynamic(0xFFFEFB, 0x23221F)
++    static let surface = dynamicAlpha(0xFFFFFF, 0.55, 0xFFFFFF, 0.08)
+     /// 图标底、输入框底等弱填充
+-    static let fillMuted = dynamic(0xEFEBE2, 0x2E2C28)
++    static let fillMuted = dynamicAlpha(0xFFFFFF, 0.38, 0xFFFFFF, 0.07)
+     /// 1pt 细线
+-    static let hairline = dynamic(0xE3DED3, 0x3A3833)
++    static let hairline = dynamicAlpha(0xFFFFFF, 0.70, 0xFFFFFF, 0.20)
+     /// 卡片内分隔线（比外框更淡）
+-    static let divider = dynamic(0xECE8DE, 0x302E2A)
++    static let divider = dynamicAlpha(0x8A97B5, 0.22, 0xFFFFFF, 0.10)
+     /// 进度条 / 进度环的底轨：比细线深一级，在卡片上看得出来；强调色进度对它仍有 3:1 以上
+-    static let track = dynamic(0xD6CFC2, 0x4A4740)
+-    static let ink = dynamic(0x1F1E1B, 0xEDEAE3)
+-    static let ink2 = dynamic(0x66625A, 0xA8A397)
++    static let track = dynamicAlpha(0x8A97B5, 0.35, 0xFFFFFF, 0.18)
++    static let ink = dynamic(0x14213D, 0xF2F5FC)
++    static let ink2 = dynamic(0x4A5878, 0xB9C4DE)
+     /// 三级文字：对纸色、卡片底的对比度在两种外观下都不低于 4.5:1
+-    static let ink3 = dynamic(0x736E66, 0x8F8A80)
++    static let ink3 = dynamic(0x5B6B8C, 0x93A3C4)
+     /// 视频平台图标底（陶土浅）
+-    static let claySoft = dynamic(0xF2E2D7, 0x3A2A22)
++    static let claySoft = dynamicAlpha(0xFFFFFF, 0.45, 0xFFFFFF, 0.09)
+     static let clayInk = dynamic(0x8E3F22, 0xF0A383)
+     /// 滑动操作按钮的底色：系统在上面画白字，深浅色下都要够深（clayInk / ink2 在深色下偏浅，白字看不清）
+     static let swipeDestructive = dynamic(0x8E3F22, 0x9A4A2A)
+@@ -137,6 +144,7 @@ struct PlatformTile: View {
+     var body: some View {
+         RoundedRectangle(cornerRadius: size * 0.29, style: .continuous)
+             .fill(mark.isVideo ? Color.claySoft : Color.fillMuted)
++            .overlay { RoundedRectangle(cornerRadius: size * 0.29, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
+             .frame(width: size, height: size)
+             .overlay {
+                 // 实心图形视觉上更重，略缩一点与线性对齐
+@@ -183,17 +191,25 @@ extension Label where Title == Text, Icon == Image {
+ // MARK: - 卡片与列表
+ 
+ extension View {
+-    /// 卡片：暖白底 + 1pt 细线
+-    func card(radius: CGFloat = 16, padding: CGFloat? = nil) -> some View {
++    /// 卡片：玻璃拟态——毛玻璃材质 + 半透明白 + 高光描边 + 柔影
++    func card(radius: CGFloat = 20, padding: CGFloat? = nil) -> some View {
+         self
+             .padding(padding ?? 0)
++            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+             .background(Color.surface, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+-            .overlay { RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.hairline, lineWidth: 1) }
++            .overlay {
++                RoundedRectangle(cornerRadius: radius, style: .continuous)
++                    .strokeBorder(
++                        LinearGradient(colors: [Color.white.opacity(0.75), Color.white.opacity(0.15)],
++                                       startPoint: .topLeading, endPoint: .bottomTrailing),
++                        lineWidth: 1)
++            }
++            .shadow(color: Color(red: 0.25, green: 0.35, blue: 0.65).opacity(0.14), radius: 16, y: 8)
+     }
+ 
+     /// List / Form 放到纸色底上
+     func paperList() -> some View {
+-        self.scrollContentBackground(.hidden).background(Color.paper)
++        self.scrollContentBackground(.hidden).background(GlassBackground())
+     }
+ 
+     /// 列表分组行：卡片底色 + 淡分隔线
+@@ -337,7 +353,7 @@ struct PillButtonStyle: ButtonStyle {
+     private var background: AnyShapeStyle {
+         switch kind {
+         case .primary: return AnyShapeStyle(.tint)
+-        case .secondary: return AnyShapeStyle(Color.surface)
++        case .secondary: return AnyShapeStyle(.ultraThinMaterial)
+         case .dark: return AnyShapeStyle(Color.ink)
+         }
+     }
+@@ -426,7 +442,7 @@ struct CircleIconButtonStyle: ButtonStyle {
+         configuration.label
+             .frame(width: size, height: size)
+             .modifier(OnAccentForeground(fallback: filled ? nil : (foreground ?? Color.ink)))
+-            .background(filled ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.clear), in: Circle())
++            .background(filled ? AnyShapeStyle(.tint) : AnyShapeStyle(.ultraThinMaterial), in: Circle())
+             .overlay { if !filled { Circle().strokeBorder(Color.hairline, lineWidth: 1) } }
+             // 视觉上小一些，点按区域不小于 44pt
+             .frame(minWidth: 44, minHeight: 44)
+@@ -473,7 +489,7 @@ struct FilterChip: View {
+                 .padding(.vertical, 6)
+                 .frame(minHeight: 32)
+                 .foregroundStyle(selected ? Color.paper : Color.ink)
+-                .background(selected ? Color.ink : Color.clear, in: Capsule())
++                .background(selected ? AnyShapeStyle(Color.ink) : AnyShapeStyle(.ultraThinMaterial), in: Capsule())
+                 .overlay { if !selected { Capsule().strokeBorder(Color.hairline, lineWidth: 1) } }
+                 .expandedHitArea(6)
+         }
+@@ -568,3 +584,29 @@ struct ProgressRing: View {
+         .frame(width: size, height: size)
+     }
+ }
++
++
++/// 玻璃拟态全局背景：蓝粉青渐变 + 柔光色晕，毛玻璃卡片透出底色
++struct GlassBackground: View {
++    @Environment(\.colorScheme) private var scheme
++
++    var body: some View {
++        ZStack {
++            LinearGradient(
++                colors: scheme == .dark
++                    ? [Color(red: 0.04, green: 0.06, blue: 0.14), Color(red: 0.10, green: 0.08, blue: 0.22), Color(red: 0.03, green: 0.12, blue: 0.18)]
++                    : [Color(red: 0.87, green: 0.92, blue: 1.00), Color(red: 0.93, green: 0.89, blue: 1.00), Color(red: 0.85, green: 0.96, blue: 0.94)],
++                startPoint: .topLeading, endPoint: .bottomTrailing)
++            Circle().fill(Color.blue.opacity(scheme == .dark ? 0.35 : 0.30))
++                .frame(width: 320, height: 320).blur(radius: 90)
++                .offset(x: -140, y: -260)
++            Circle().fill(Color.pink.opacity(scheme == .dark ? 0.28 : 0.26))
++                .frame(width: 300, height: 300).blur(radius: 100)
++                .offset(x: 160, y: -60)
++            Circle().fill(Color.teal.opacity(scheme == .dark ? 0.26 : 0.24))
++                .frame(width: 340, height: 340).blur(radius: 110)
++                .offset(x: -60, y: 300)
++        }
++        .ignoresSafeArea()
++    }
++}
+diff --git a/Cloudn/Views/Downloads/DownloadDebugView.swift b/Cloudn/Views/Downloads/DownloadDebugView.swift
+index 5afc04a..39dd366 100644
+--- a/Cloudn/Views/Downloads/DownloadDebugView.swift
++++ b/Cloudn/Views/Downloads/DownloadDebugView.swift
+@@ -27,7 +27,7 @@ struct DownloadDebugView: View {
+                     EmptyStateCard(icon: .warning, title: "任务已删除")
+                         .padding(16)
+                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+-                        .background(Color.paper)
++                        .background(GlassBackground())
+                 }
+             }
+             .navigationTitle("调试信息")
+diff --git a/Cloudn/Views/Downloads/DownloadsView.swift b/Cloudn/Views/Downloads/DownloadsView.swift
+index f3da204..e940694 100644
+--- a/Cloudn/Views/Downloads/DownloadsView.swift
++++ b/Cloudn/Views/Downloads/DownloadsView.swift
+@@ -229,7 +229,7 @@ struct DownloadsView: View {
+             .scrollContentBackground(.hidden)
+             .environment(\.defaultMinListRowHeight, 0)
+             .readableWidth()
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .navigationTitle("下载")
+             .toolbar {
+                 ToolbarItemGroup(placement: .topBarTrailing) {
+diff --git a/Cloudn/Views/Drive/DriveShareSheet.swift b/Cloudn/Views/Drive/DriveShareSheet.swift
+index 5e65935..119591c 100644
+--- a/Cloudn/Views/Drive/DriveShareSheet.swift
++++ b/Cloudn/Views/Drive/DriveShareSheet.swift
+@@ -77,7 +77,7 @@ struct DriveShareSheet: View {
+                 .listRowBackground(Color.surface)
+             }
+             .scrollContentBackground(.hidden)
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .navigationTitle("分享")
+             .navigationBarTitleDisplayMode(.inline)
+             .toolbar {
+diff --git a/Cloudn/Views/Drive/MyDriveView.swift b/Cloudn/Views/Drive/MyDriveView.swift
+index f69de4d..1e4a43d 100644
+--- a/Cloudn/Views/Drive/MyDriveView.swift
++++ b/Cloudn/Views/Drive/MyDriveView.swift
+@@ -20,7 +20,7 @@ struct MyDriveView: View {
+             ScrollView {
+                 EmptyStateCard(icon: .cloud, title: "暂不支持", detail: "\(platform.displayName)暂不支持文件管理").padding(16)
+             }
+-            .background(Color.paper)
++            .background(GlassBackground())
+         }
+     }
+ }
+@@ -113,7 +113,7 @@ struct DriveFolderView: View {
+         }
+         .scrollContentBackground(.hidden)
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .overlay { if loading && items.isEmpty { Spinner(size: 28) } }
+         .refreshable { await load() }
+         .searchable(text: $query, prompt: "在当前文件夹中搜索")
+diff --git a/Cloudn/Views/GitHub/GitHubViews.swift b/Cloudn/Views/GitHub/GitHubViews.swift
+index 6249798..7d339fe 100644
+--- a/Cloudn/Views/GitHub/GitHubViews.swift
++++ b/Cloudn/Views/GitHub/GitHubViews.swift
+@@ -80,7 +80,7 @@ struct GitHubAccountView: View {
+         .paperList()
+         // iPad 上收窄居中，两侧仍是纸色
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .overlay { if loading { Spinner(size: 28) } }
+         .searchable(text: $query, prompt: "搜索仓库")
+         .navigationTitle(owner)
+@@ -165,7 +165,7 @@ struct GitHubRepoView: View {
+                 Spinner(size: 28).frame(maxWidth: .infinity, maxHeight: .infinity)
+             }
+         }
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .navigationTitle("\(owner)/\(repo)")
+         .navigationBarTitleDisplayMode(.inline)
+         .task {
+@@ -232,7 +232,7 @@ struct GitHubDirectoryView: View {
+         .paperList()
+         // iPad 上收窄居中，两侧仍是纸色
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .overlay { if loading { Spinner(size: 28) } }
+         .refreshable { await load() }
+         .task {
+@@ -338,7 +338,7 @@ struct GitHubReleasesView: View {
+         .paperList()
+         // iPad 上收窄居中，两侧仍是纸色
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .overlay { if loading { Spinner(size: 28) } }
+         .task {
+             // 页面重新出现时 .task 会再跑一次：已取到就不重复请求（未填 Token 时接口每小时只有 60 次）
+@@ -418,7 +418,7 @@ struct GitHubSettingsView: View {
+         .paperList()
+         // iPad 上收窄居中，两侧仍是纸色
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .navigationTitle("GitHub")
+         .navigationBarTitleDisplayMode(.inline)
+         .onAppear { token = app.settings.githubToken }
+diff --git a/Cloudn/Views/Resolve/ResolveView.swift b/Cloudn/Views/Resolve/ResolveView.swift
+index 8211170..f2a60a3 100644
+--- a/Cloudn/Views/Resolve/ResolveView.swift
++++ b/Cloudn/Views/Resolve/ResolveView.swift
+@@ -119,7 +119,7 @@ struct ResolveView: View {
+                 .animation(.spring(response: 0.35, dampingFraction: 0.86), value: clipboardOffer)
+                 .animation(.spring(response: 0.35, dampingFraction: 0.86), value: detectionKey)
+             }
+-            .background(Color.paper)
++            .background(GlassBackground())
+             // 输入框浮在底部：提示出现在它上方
+             .liftsToast()
+             .navigationTitle("解析")
+diff --git a/Cloudn/Views/Resolve/ShareBrowserView.swift b/Cloudn/Views/Resolve/ShareBrowserView.swift
+index 8f893bb..4410daf 100644
+--- a/Cloudn/Views/Resolve/ShareBrowserView.swift
++++ b/Cloudn/Views/Resolve/ShareBrowserView.swift
+@@ -56,7 +56,7 @@ struct ShareBrowserView: View {
+             .coordinateSpace(name: Self.space)
+             .scrollPosition(id: $topRow, anchor: .top)
+             .scrollDismissesKeyboard(.immediately)
+-            .background(Color.paper)
++            .background(GlassBackground())
+             .onPreferenceChange(HeaderOffsetKey.self) { y in
+                 let hidden = y < 0
+                 if hidden != headerHidden { headerHidden = hidden }
+diff --git a/Cloudn/Views/Resolve/TorrentView.swift b/Cloudn/Views/Resolve/TorrentView.swift
+index 113fe5a..d87f798 100644
+--- a/Cloudn/Views/Resolve/TorrentView.swift
++++ b/Cloudn/Views/Resolve/TorrentView.swift
+@@ -59,7 +59,7 @@ struct TorrentView: View {
+             .readableWidth()
+         }
+         .coordinateSpace(name: Self.space)
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .onPreferenceChange(HeaderOffsetKey.self) { y in
+             let hidden = y < 0
+             if hidden != headerHidden { headerHidden = hidden }
+diff --git a/Cloudn/Views/Resolve/VideoResultView.swift b/Cloudn/Views/Resolve/VideoResultView.swift
+index 1b9b461..49a65cf 100644
+--- a/Cloudn/Views/Resolve/VideoResultView.swift
++++ b/Cloudn/Views/Resolve/VideoResultView.swift
+@@ -102,7 +102,7 @@ struct VideoResultView: View {
+             .readableWidth()
+         }
+         .coordinateSpace(name: Self.space)
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .onPreferenceChange(HeaderOffsetKey.self) { y in
+             let hidden = y < 0
+             if hidden != headerHidden { headerHidden = hidden }
+diff --git a/Cloudn/Views/Settings/NetworkProxyView.swift b/Cloudn/Views/Settings/NetworkProxyView.swift
+index 14646f2..f5c6633 100644
+--- a/Cloudn/Views/Settings/NetworkProxyView.swift
++++ b/Cloudn/Views/Settings/NetworkProxyView.swift
+@@ -73,7 +73,7 @@ struct NetworkProxyView: View {
+         }
+         .scrollContentBackground(.hidden)
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .navigationTitle("网络代理")
+         .navigationBarTitleDisplayMode(.inline)
+         .onAppear {
+diff --git a/Cloudn/Views/Settings/SettingsView.swift b/Cloudn/Views/Settings/SettingsView.swift
+index 334d5f4..d9d51fe 100644
+--- a/Cloudn/Views/Settings/SettingsView.swift
++++ b/Cloudn/Views/Settings/SettingsView.swift
+@@ -176,7 +176,7 @@ struct SettingsView: View {
+         }
+         .scrollContentBackground(.hidden)
+         .readableWidth()
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .navigationTitle("设置")
+         .sheet(isPresented: $showingLayout) { PlatformLayoutView() }
+         .navigationBarTitleDisplayMode(.inline)
+@@ -473,7 +473,7 @@ struct LicenseView: View {
+             }
+             .padding()
+         }
+-        .background(Color.paper)
++        .background(GlassBackground())
+         .navigationTitle("开源许可")
+         .navigationBarTitleDisplayMode(.inline)
+     }
